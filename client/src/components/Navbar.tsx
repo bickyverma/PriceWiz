@@ -1,19 +1,20 @@
 import { Link, useLocation } from "wouter";
-import { Search, ShoppingCart, User, Menu } from "lucide-react";
+import { Search, ShoppingCart, User, Menu, Tag } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Input } from "@/components/ui/input";
 import { useState } from "react";
+import { useCart } from "@/lib/CartContext";
+import { Badge } from "@/components/ui/badge";
 
 export default function Navbar() {
   const [location, setLocation] = useLocation();
   const [searchQuery, setSearchQuery] = useState("");
+  const { itemCount } = useCart();
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     if (searchQuery.trim()) {
-      // In a real app, this might navigate with query params
-      // For now, let's just go to categories page where search exists
       setLocation("/categories"); 
     }
   };
@@ -24,11 +25,11 @@ export default function Navbar() {
         
         {/* Logo */}
         <Link href="/">
-          <a className="flex items-center gap-2" data-testid="link-home">
-            <div className="h-8 w-8 bg-primary rounded-lg flex items-center justify-center text-primary-foreground font-bold text-xl">
-              P
+          <a className="flex items-center gap-2 group" data-testid="link-home">
+            <div className="h-8 w-8 bg-primary rounded-lg flex items-center justify-center text-primary-foreground font-bold text-xl group-hover:rotate-12 transition-transform">
+              S
             </div>
-            <span className="font-display font-bold text-xl hidden sm:inline-block">PriceWiz</span>
+            <span className="font-sans font-bold text-xl hidden sm:inline-block tracking-tight">Savvy</span>
           </a>
         </Link>
 
@@ -39,9 +40,9 @@ export default function Navbar() {
               Categories
             </a>
           </Link>
-          <Link href="/categories">
-            <a className="text-muted-foreground transition-colors hover:text-primary">
-              Deals
+          <Link href="/deals">
+            <a className={`flex items-center gap-1 transition-colors hover:text-primary ${location === '/deals' ? 'text-primary' : 'text-muted-foreground'}`}>
+              <Tag className="h-3 w-3" /> Deals
             </a>
           </Link>
         </nav>
@@ -53,7 +54,7 @@ export default function Navbar() {
             <Input 
               type="search" 
               placeholder="Search products..." 
-              className="pl-9 bg-muted/50 border-transparent focus:bg-background focus:border-input transition-all w-full"
+              className="pl-9 bg-muted/50 border-transparent focus:bg-background focus:border-input transition-all w-full rounded-full"
               data-testid="input-search-desktop"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -66,7 +67,11 @@ export default function Navbar() {
           <Link href="/cart">
             <Button variant="ghost" size="icon" className="hidden sm:flex relative" data-testid="button-cart">
               <ShoppingCart className="h-5 w-5" />
-              <span className="absolute top-2 right-2 h-2 w-2 bg-primary rounded-full"></span>
+              {itemCount > 0 && (
+                <Badge className="absolute -top-1 -right-1 h-5 w-5 p-0 flex items-center justify-center rounded-full bg-primary text-primary-foreground text-[10px]">
+                  {itemCount}
+                </Badge>
+              )}
               <span className="sr-only">Cart</span>
             </Button>
           </Link>
@@ -94,8 +99,11 @@ export default function Navbar() {
                 <Link href="/categories">
                   <a className="text-lg font-semibold hover:text-primary">Categories</a>
                 </Link>
+                <Link href="/deals">
+                  <a className="text-lg font-semibold hover:text-primary">Deals</a>
+                </Link>
                 <Link href="/cart">
-                  <a className="text-lg font-semibold hover:text-primary">Cart</a>
+                  <a className="text-lg font-semibold hover:text-primary">Cart ({itemCount})</a>
                 </Link>
                 <Link href="/profile">
                   <a className="text-lg font-semibold hover:text-primary">Profile</a>
@@ -105,7 +113,7 @@ export default function Navbar() {
                   <Input 
                     type="search" 
                     placeholder="Search..." 
-                    className="pl-9"
+                    className="pl-9 rounded-full"
                     data-testid="input-search-mobile"
                   />
                 </div>

@@ -1,13 +1,17 @@
 import { ExternalLink, ShoppingCart, Check, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { PricePoint } from "@/lib/mockData";
+import { PricePoint, Product } from "@/lib/mockData";
 import { cn } from "@/lib/utils";
+import { useCart } from "@/lib/CartContext";
 
 interface PriceComparisonProps {
   prices: PricePoint[];
+  product: Product;
 }
 
-export default function PriceComparison({ prices }: PriceComparisonProps) {
+export default function PriceComparison({ prices, product }: PriceComparisonProps) {
+  const { addToCart } = useCart();
+  
   // Sort prices low to high
   const sortedPrices = [...prices].sort((a, b) => a.price - b.price);
   const lowestPrice = sortedPrices[0].price;
@@ -15,7 +19,7 @@ export default function PriceComparison({ prices }: PriceComparisonProps) {
   return (
     <div className="w-full bg-card rounded-xl border shadow-sm overflow-hidden">
       <div className="bg-muted/50 p-4 border-b flex items-center justify-between">
-        <h3 className="font-display font-bold text-lg">Price Comparison</h3>
+        <h3 className="font-semibold text-lg">Price Comparison</h3>
         <span className="text-sm text-muted-foreground">{prices.length} Sellers Found</span>
       </div>
       
@@ -71,12 +75,13 @@ export default function PriceComparison({ prices }: PriceComparisonProps) {
                 <Button 
                   size="sm" 
                   variant={isLowest ? "default" : "outline"}
-                  className="min-w-[100px]"
+                  className="min-w-[120px]"
                   disabled={!price.inStock}
+                  onClick={() => addToCart(product, price.store, price.price)}
                 >
                   {price.inStock ? (
                     <>
-                      View <ExternalLink className="ml-2 h-3 w-3" />
+                      <ShoppingCart className="mr-2 h-3 w-3" /> Add to Cart
                     </>
                   ) : (
                     "Sold Out"

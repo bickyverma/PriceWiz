@@ -1,10 +1,10 @@
-import { Link } from "wouter";
 import { useState } from "react";
 import Navbar from "@/components/Navbar";
 import ProductCard from "@/components/ProductCard";
 import { products } from "@/lib/mockData";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, TrendingDown, ShieldCheck, Truck } from "lucide-react";
+import { Link } from "wouter";
 
 export default function Home() {
   return (
@@ -19,20 +19,24 @@ export default function Home() {
               <span className="flex h-2 w-2 rounded-full bg-green-500 mr-2"></span>
               Live Price Tracking
             </div>
-            <h1 className="text-4xl sm:text-6xl font-display font-bold tracking-tight text-foreground mb-6">
+            <h1 className="text-4xl sm:text-6xl font-semibold tracking-tight text-foreground mb-6">
               Don't overpay. <br />
-              <span className="text-primary">We find the lowest price.</span>
+              <span className="text-primary">Savvy finds the best price.</span>
             </h1>
             <p className="text-lg text-muted-foreground mb-8 max-w-lg">
               Compare prices from Amazon, BestBuy, Walmart, and 50+ other retailers instantly. Stop checking multiple tabs.
             </p>
             <div className="flex flex-wrap gap-4">
-              <Button size="lg" className="h-12 px-8 text-base">
-                Start Saving <ArrowRight className="ml-2 h-4 w-4" />
-              </Button>
-              <Button size="lg" variant="outline" className="h-12 px-8 text-base">
-                Browse Categories
-              </Button>
+              <Link href="/categories">
+                <Button size="lg" className="h-12 px-8 text-base">
+                  Start Saving <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+              </Link>
+              <Link href="/deals">
+                <Button size="lg" variant="outline" className="h-12 px-8 text-base">
+                  Daily Deals
+                </Button>
+              </Link>
             </div>
           </div>
         </div>
@@ -81,14 +85,14 @@ export default function Home() {
       <section className="py-20">
         <div className="container mx-auto px-4">
           <div className="flex items-center justify-between mb-10">
-            <h2 className="text-3xl font-display font-bold">Trending Deals</h2>
-            <Link href="#">
+            <h2 className="text-3xl font-semibold">Trending Deals</h2>
+            <Link href="/deals">
               <a className="text-primary font-medium hover:underline">View all</a>
             </Link>
           </div>
           
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {products.map((product) => (
+            {products.slice(0, 8).map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
           </div>
@@ -98,7 +102,7 @@ export default function Home() {
       {/* Footer */}
       <footer className="bg-muted/30 py-12 border-t">
         <div className="container mx-auto px-4 text-center text-muted-foreground">
-          <p>© 2024 PriceWiz Inc. All rights reserved.</p>
+          <p>© 2024 Savvy Inc. All rights reserved.</p>
         </div>
       </footer>
     </div>

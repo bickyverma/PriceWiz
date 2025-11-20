@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { Star, ArrowRight } from "lucide-react";
+import { Star, ArrowRight, Tag } from "lucide-react";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Product } from "@/lib/mockData";
@@ -24,16 +24,26 @@ export default function ProductCard({ product }: ProductCardProps) {
               className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-105"
               data-testid={`img-product-${product.id}`}
             />
-            <Badge className="absolute top-3 right-3 bg-white/90 text-black hover:bg-white/100 backdrop-blur-sm shadow-sm">
-              {priceCount} Stores
-            </Badge>
+            <div className="absolute top-3 right-3 flex flex-col gap-2 items-end">
+              <Badge className="bg-white/90 text-black hover:bg-white/100 backdrop-blur-sm shadow-sm">
+                {priceCount} Stores
+              </Badge>
+              {product.onSale && (
+                <Badge className="bg-red-500 text-white hover:bg-red-600 shadow-sm">
+                  Sale
+                </Badge>
+              )}
+            </div>
           </div>
           <CardContent className="p-5">
-            <div className="flex items-center gap-1 mb-2 text-yellow-500">
-              <Star className="h-4 w-4 fill-current" />
-              <span className="text-sm font-medium text-muted-foreground">{product.rating}</span>
+            <div className="flex items-center justify-between mb-2">
+              <div className="flex items-center gap-1 text-yellow-500">
+                <Star className="h-4 w-4 fill-current" />
+                <span className="text-sm font-medium text-muted-foreground">{product.rating}</span>
+              </div>
+              <span className="text-xs text-muted-foreground">{product.brand}</span>
             </div>
-            <h3 className="font-display font-bold text-lg leading-tight mb-2 group-hover:text-primary transition-colors line-clamp-2">
+            <h3 className="font-semibold text-lg leading-tight mb-2 group-hover:text-primary transition-colors line-clamp-2">
               {product.name}
             </h3>
             <p className="text-sm text-muted-foreground line-clamp-2 mb-4">

@@ -109,7 +109,7 @@ export default function ProductDetail() {
 
             {/* The Comparison Table */}
             <div className="pt-4">
-              <PriceComparison prices={product.prices} />
+              <PriceComparison prices={product.prices} product={product} />
             </div>
           </div>
         </div>
