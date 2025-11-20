@@ -7,9 +7,12 @@ import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { ArrowLeft, Star, Share2, Heart } from "lucide-react";
 import NotFound from "@/pages/not-found";
+import { useWishlist } from "@/lib/WishlistContext";
+import { cn } from "@/lib/utils";
 
 export default function ProductDetail() {
   const [match, params] = useRoute("/product/:id");
+  const { isInWishlist, toggleWishlist } = useWishlist();
   
   if (!match) return <NotFound />;
 
@@ -20,6 +23,7 @@ export default function ProductDetail() {
   const lowestPrice = Math.min(...product.prices.map(p => p.price));
   const highestPrice = Math.max(...product.prices.map(p => p.price));
   const savings = highestPrice - lowestPrice;
+  const isWishlisted = isInWishlist(product.id);
 
   return (
     <div className="min-h-screen bg-background font-sans pb-20">
@@ -38,13 +42,18 @@ export default function ProductDetail() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
           {/* Left: Image */}
           <div className="space-y-4">
-            <div className="rounded-2xl overflow-hidden bg-white border shadow-sm p-8 flex items-center justify-center aspect-square">
+            <div className="rounded-2xl overflow-hidden bg-white border shadow-sm p-8 flex items-center justify-center aspect-square relative">
               <img 
                 src={product.image} 
                 alt={product.name} 
                 className="w-full h-full object-contain max-h-[500px]"
                 data-testid="img-product-detail"
               />
+               {product.onSale && (
+                <Badge className="absolute top-4 right-4 text-lg px-3 py-1 bg-secondary text-secondary-foreground hover:bg-secondary/90 shadow-sm border-none">
+                  Sale
+                </Badge>
+              )}
             </div>
             <div className="grid grid-cols-4 gap-4">
               {[1, 2, 3, 4].map((i) => (
@@ -62,8 +71,13 @@ export default function ProductDetail() {
                   <Button variant="ghost" size="icon" className="rounded-full">
                     <Share2 className="h-5 w-5 text-muted-foreground" />
                   </Button>
-                  <Button variant="ghost" size="icon" className="rounded-full">
-                    <Heart className="h-5 w-5 text-muted-foreground" />
+                  <Button 
+                    variant="ghost" 
+                    size="icon" 
+                    className={cn("rounded-full", isWishlisted && "text-red-500 hover:text-red-600")}
+                    onClick={() => toggleWishlist(product)}
+                  >
+                    <Heart className={cn("h-5 w-5", isWishlisted ? "fill-current" : "text-muted-foreground")} />
                   </Button>
                 </div>
               </div>

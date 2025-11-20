@@ -2,25 +2,32 @@ import { Link, useLocation } from "wouter";
 import Navbar from "@/components/Navbar";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
-import { Package, Settings, Heart, CreditCard, LogOut, Moon, Sun, Phone, CheckCircle2, AlertCircle } from "lucide-react";
+import { Package, Settings, Heart, CreditCard, LogOut, Moon, Sun, Phone, CheckCircle2, AlertCircle, Download, Plus, Sparkles, Tag } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
 import { useTheme } from "@/components/ThemeProvider";
 import { useState, useEffect } from "react";
 import { toast } from "@/hooks/use-toast";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { useWishlist } from "@/lib/WishlistContext";
+import ProductCard from "@/components/ProductCard";
+import { products } from "@/lib/mockData";
 
 export default function UserProfile() {
   const { user, logout, isAuthenticated } = useAuth();
   const [location, setLocation] = useLocation();
   const { theme, setTheme } = useTheme();
+  const { wishlist } = useWishlist();
   const [requestSent, setRequestSent] = useState(false);
   const [activeTab, setActiveTab] = useState("orders");
+  const [showSuggestions, setShowSuggestions] = useState(false);
+  const [isAddingCard, setIsAddingCard] = useState(false);
 
   // Protect route
   useEffect(() => {
@@ -40,6 +47,33 @@ export default function UserProfile() {
     });
     setTimeout(() => setRequestSent(false), 3000);
   };
+
+  const handleDownloadInvoice = (orderId: number) => {
+    // Create a simple text file to act as an invoice
+    const element = document.createElement("a");
+    const file = new Blob([`INVOICE #${orderId}\n\nCustomer: ${user.name}\nDate: ${new Date().toLocaleDateString()}\n\nThank you for your purchase!\nPriceWiz Inc.`], {type: 'text/plain'});
+    element.href = URL.createObjectURL(file);
+    element.download = `invoice-${orderId}.txt`;
+    document.body.appendChild(element); // Required for this to work in FireFox
+    element.click();
+    document.body.removeChild(element);
+
+    toast({
+      title: "Invoice Downloaded",
+      description: `Invoice for Order #${orderId} has been saved to your device.`,
+    });
+  };
+
+  const handleAddCard = (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsAddingCard(false);
+    toast({
+      title: "Card Added",
+      description: "Your new payment method has been saved successfully.",
+    });
+  };
+
+  const suggestedProducts = products.filter(p => p.onSale).slice(0, 4);
 
   return (
     <div className="min-h-screen bg-background font-sans">
@@ -121,7 +155,9 @@ export default function UserProfile() {
                           <p className="text-sm text-muted-foreground">Placed on March {10 + order}, 2024</p>
                         </div>
                         <div className="flex gap-2">
-                          <Button variant="outline" size="sm">Invoice</Button>
+                          <Button variant="outline" size="sm" onClick={() => handleDownloadInvoice(4000 + order)}>
+                            <Download className="mr-2 h-4 w-4" /> Invoice
+                          </Button>
                           <Button variant="outline" size="sm">Track Order</Button>
                         </div>
                       </div>
@@ -146,22 +182,43 @@ export default function UserProfile() {
               
               {/* Wishlist Tab */}
               <TabsContent value="wishlist" className="animate-in fade-in slide-in-from-bottom-4 duration-500">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {[1, 2, 3].map((item) => (
-                    <Card key={item} className="overflow-hidden group">
-                      <div className="aspect-video bg-muted relative">
-                        <Button size="icon" variant="destructive" className="absolute top-2 right-2 h-8 w-8 opacity-0 group-hover:opacity-100 transition-opacity">
-                          <Heart className="h-4 w-4 fill-current" />
-                        </Button>
-                      </div>
-                      <CardContent className="p-4">
-                        <h3 className="font-bold truncate">Wishlist Item {item}</h3>
-                        <p className="text-sm text-muted-foreground mb-4">$199.00</p>
-                        <Button className="w-full">Add to Cart</Button>
-                      </CardContent>
-                    </Card>
-                  ))}
+                <div className="flex items-center justify-between mb-4">
+                  <h2 className="text-xl font-bold">My Wishlist ({wishlist.length})</h2>
+                  <Button 
+                    variant={showSuggestions ? "secondary" : "outline"} 
+                    onClick={() => setShowSuggestions(!showSuggestions)}
+                  >
+                    <Sparkles className="mr-2 h-4 w-4" /> 
+                    {showSuggestions ? "Hide Suggestions" : "Suggest Something"}
+                  </Button>
                 </div>
+
+                {wishlist.length > 0 ? (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                    {wishlist.map((product) => (
+                      <ProductCard key={product.id} product={product} />
+                    ))}
+                  </div>
+                ) : (
+                  <div className="text-center py-12 border-2 border-dashed rounded-xl mb-8">
+                    <Heart className="h-12 w-12 mx-auto text-muted-foreground mb-4 opacity-20" />
+                    <h3 className="text-xl font-medium mb-2">Your wishlist is empty</h3>
+                    <p className="text-muted-foreground">Save items you want to watch for price drops.</p>
+                  </div>
+                )}
+
+                {showSuggestions && (
+                  <div className="mt-8 pt-8 border-t animate-in fade-in slide-in-from-bottom-8">
+                    <h3 className="text-lg font-bold mb-4 flex items-center gap-2">
+                      <Tag className="h-5 w-5 text-secondary" /> Suggested Deals for You
+                    </h3>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                      {suggestedProducts.map((product) => (
+                        <ProductCard key={product.id} product={product} />
+                      ))}
+                    </div>
+                  </div>
+                )}
               </TabsContent>
 
               {/* Payment Methods */}
@@ -182,9 +239,43 @@ export default function UserProfile() {
                       </div>
                       <Button variant="ghost" size="sm" className="text-destructive">Remove</Button>
                     </div>
-                    <Button variant="outline" className="w-full border-dashed">
-                      <Plus className="mr-2 h-4 w-4" /> Add New Card
-                    </Button>
+
+                    <Dialog open={isAddingCard} onOpenChange={setIsAddingCard}>
+                      <DialogTrigger asChild>
+                        <Button variant="outline" className="w-full border-dashed">
+                          <Plus className="mr-2 h-4 w-4" /> Add New Card
+                        </Button>
+                      </DialogTrigger>
+                      <DialogContent>
+                        <DialogHeader>
+                          <DialogTitle>Add New Payment Method</DialogTitle>
+                          <DialogDescription>Enter your card details below.</DialogDescription>
+                        </DialogHeader>
+                        <form onSubmit={handleAddCard} className="space-y-4 py-4">
+                          <div className="space-y-2">
+                            <Label htmlFor="cardName">Name on Card</Label>
+                            <Input id="cardName" placeholder="John Doe" required />
+                          </div>
+                          <div className="space-y-2">
+                            <Label htmlFor="cardNumber">Card Number</Label>
+                            <Input id="cardNumber" placeholder="0000 0000 0000 0000" required />
+                          </div>
+                          <div className="grid grid-cols-2 gap-4">
+                            <div className="space-y-2">
+                              <Label htmlFor="expiry">Expiry Date</Label>
+                              <Input id="expiry" placeholder="MM/YY" required />
+                            </div>
+                            <div className="space-y-2">
+                              <Label htmlFor="cvc">CVC</Label>
+                              <Input id="cvc" placeholder="123" required />
+                            </div>
+                          </div>
+                          <DialogFooter>
+                            <Button type="submit">Add Card</Button>
+                          </DialogFooter>
+                        </form>
+                      </DialogContent>
+                    </Dialog>
                   </CardContent>
                 </Card>
               </TabsContent>
@@ -285,24 +376,5 @@ export default function UserProfile() {
         </div>
       </div>
     </div>
-  );
-}
-
-// Helper Icon
-function Plus({ className }: { className?: string }) {
-  return (
-    <svg 
-      xmlns="http://www.w3.org/2000/svg" 
-      viewBox="0 0 24 24" 
-      fill="none" 
-      stroke="currentColor" 
-      strokeWidth="2" 
-      strokeLinecap="round" 
-      strokeLinejoin="round" 
-      className={className}
-    >
-      <path d="M5 12h14" />
-      <path d="M12 5v14" />
-    </svg>
   );
 }

@@ -20,6 +20,14 @@ import backpackImg from '@assets/stock_images/modern_backpack_trav_b7d3f65f.jpg'
 import airFryerImg from '@assets/stock_images/air_fryer_kitchen_ap_41edb738.jpg';
 import vacuumImg from '@assets/stock_images/cordless_vacuum_clea_1288656e.jpg';
 
+import vegImg from '@assets/stock_images/fresh_organic_vegeta_764006ce.jpg';
+import chipsImg from '@assets/stock_images/packet_of_potato_chi_d5d0aeb4.jpg';
+import cerealImg from '@assets/stock_images/box_of_breakfast_cer_71bc4e32.jpg';
+import milkImg from '@assets/stock_images/carton_of_milk_and_d_fc7c57d4.jpg';
+import pastaImg from '@assets/stock_images/packet_of_pasta_spag_f7cbee81.jpg';
+import breadImg from '@assets/stock_images/loaf_of_fresh_bread_c490cac2.jpg';
+
+
 export interface PricePoint {
   store: string;
   price: number;
@@ -50,6 +58,8 @@ export const categories = [
   { id: 'gaming', name: 'Gaming', image: consoleImg },
   { id: 'fashion', name: 'Fashion', image: jacketImg },
   { id: 'home', name: 'Home', image: coffeeImg },
+  { id: 'groceries', name: 'Groceries', image: vegImg },
+  { id: 'snacks', name: 'Snacks', image: chipsImg },
 ];
 
 export const products: Product[] = [
@@ -379,6 +389,96 @@ export const products: Product[] = [
     prices: [
       { store: 'Dyson', price: 399.99, url: '#', inStock: true, shipping: 'Free Shipping' },
       { store: 'BestBuy', price: 399.99, url: '#', inStock: true, shipping: 'Free Pickup' },
+    ]
+  },
+  {
+    id: '22',
+    name: 'Organic Vegetable Basket',
+    description: 'Fresh seasonal vegetables delivered straight from the farm.',
+    image: vegImg,
+    category: 'Groceries',
+    brand: 'FarmFresh',
+    rating: 4.9,
+    reviews: 320,
+    onSale: true,
+    prices: [
+      { store: 'Whole Foods', price: 45.00, url: '#', inStock: true, shipping: 'Free Delivery' },
+      { store: 'Walmart', price: 35.00, url: '#', inStock: true, shipping: '$5.99 Delivery' },
+    ]
+  },
+  {
+    id: '23',
+    name: 'Classic Potato Chips',
+    description: 'Crispy, salty, and delicious potato chips for snacking.',
+    image: chipsImg,
+    category: 'Snacks',
+    brand: 'Lays',
+    rating: 4.5,
+    reviews: 1500,
+    onSale: false,
+    prices: [
+      { store: 'Target', price: 4.99, url: '#', inStock: true, shipping: 'Pickup' },
+      { store: 'Amazon', price: 4.50, url: '#', inStock: true, shipping: 'Prime' },
+    ]
+  },
+  {
+    id: '24',
+    name: 'Honey Nut Breakfast Cereal',
+    description: 'Start your day with a healthy and sweet breakfast cereal.',
+    image: cerealImg,
+    category: 'Groceries',
+    brand: 'Kelloggs',
+    rating: 4.6,
+    reviews: 890,
+    onSale: true,
+    prices: [
+      { store: 'Walmart', price: 5.49, url: '#', inStock: true, shipping: 'Pickup' },
+      { store: 'Amazon', price: 5.29, url: '#', inStock: true, shipping: 'Prime' },
+    ]
+  },
+  {
+    id: '25',
+    name: 'Farm Fresh Milk (1 Gallon)',
+    description: 'Rich and creamy whole milk from grass-fed cows.',
+    image: milkImg,
+    category: 'Groceries',
+    brand: 'Organic Valley',
+    rating: 4.8,
+    reviews: 560,
+    onSale: false,
+    prices: [
+      { store: 'Whole Foods', price: 6.99, url: '#', inStock: true, shipping: 'Pickup' },
+      { store: 'Target', price: 5.99, url: '#', inStock: true, shipping: 'Pickup' },
+    ]
+  },
+  {
+    id: '26',
+    name: 'Italian Spaghetti Pasta',
+    description: 'Authentic durum wheat semolina pasta for perfect al dente texture.',
+    image: pastaImg,
+    category: 'Groceries',
+    brand: 'Barilla',
+    rating: 4.7,
+    reviews: 2100,
+    onSale: true,
+    prices: [
+      { store: 'Amazon', price: 2.50, url: '#', inStock: true, shipping: 'Prime' },
+      { store: 'Walmart', price: 2.29, url: '#', inStock: true, shipping: 'Pickup' },
+    ]
+  },
+  {
+    id: '27',
+    name: 'Artisan Sourdough Bread',
+    description: 'Freshly baked sourdough bread with a crispy crust and soft center.',
+    image: breadImg,
+    category: 'Groceries',
+    brand: 'Local Bakery',
+    rating: 4.9,
+    reviews: 430,
+    onSale: false,
+    prices: [
+      { store: 'Whole Foods', price: 7.99, url: '#', inStock: true, shipping: 'Pickup' },
+      { store: 'Trader Joes', price: 5.99, url: '#', inStock: true, shipping: 'Pickup' },
     ]
   }
 ];
