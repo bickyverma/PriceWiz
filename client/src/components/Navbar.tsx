@@ -1,16 +1,20 @@
 import { Link, useLocation } from "wouter";
-import { Search, ShoppingCart, User, Menu, Tag } from "lucide-react";
+import { Search, ShoppingCart, User, Menu, Tag, LogIn } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Input } from "@/components/ui/input";
 import { useState } from "react";
 import { useCart } from "@/lib/CartContext";
+import { useAuth } from "@/lib/AuthContext";
 import { Badge } from "@/components/ui/badge";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 
 export default function Navbar() {
   const [location, setLocation] = useLocation();
   const [searchQuery, setSearchQuery] = useState("");
   const { itemCount } = useCart();
+  const { user, logout } = useAuth();
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -76,12 +80,42 @@ export default function Navbar() {
             </Button>
           </Link>
           
-          <Link href="/profile">
-            <Button variant="ghost" size="icon" className="hidden sm:flex" data-testid="button-profile">
-              <User className="h-5 w-5" />
-              <span className="sr-only">Profile</span>
-            </Button>
-          </Link>
+          {user ? (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="icon" className="rounded-full h-8 w-8 ml-2">
+                  <Avatar className="h-8 w-8">
+                    <AvatarImage src={user.avatar} />
+                    <AvatarFallback>{user.name.substring(0, 2).toUpperCase()}</AvatarFallback>
+                  </Avatar>
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuLabel>{user.name}</DropdownMenuLabel>
+                <DropdownMenuLabel className="text-xs text-muted-foreground font-normal">{user.email}</DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem asChild>
+                  <Link href="/profile">My Account</Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link href="/profile">Orders</Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link href="/profile">Settings</Link>
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onClick={logout} className="text-destructive">
+                  Log Out
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          ) : (
+            <Link href="/login">
+              <Button size="sm" className="hidden sm:flex ml-2">
+                Sign In
+              </Button>
+            </Link>
+          )}
 
           {/* Mobile Menu */}
           <Sheet>
@@ -105,10 +139,35 @@ export default function Navbar() {
                 <Link href="/cart">
                   <a className="text-lg font-semibold hover:text-primary">Cart ({itemCount})</a>
                 </Link>
-                <Link href="/profile">
-                  <a className="text-lg font-semibold hover:text-primary">Profile</a>
-                </Link>
-                <div className="relative mt-2">
+                
+                <div className="border-t my-2"></div>
+                
+                {user ? (
+                  <>
+                    <div className="flex items-center gap-3 mb-2">
+                      <Avatar className="h-8 w-8">
+                        <AvatarImage src={user.avatar} />
+                        <AvatarFallback>{user.name.substring(0, 2).toUpperCase()}</AvatarFallback>
+                      </Avatar>
+                      <div className="text-sm">
+                        <p className="font-medium">{user.name}</p>
+                        <p className="text-muted-foreground text-xs">{user.email}</p>
+                      </div>
+                    </div>
+                    <Link href="/profile">
+                      <a className="text-lg font-semibold hover:text-primary">My Account</a>
+                    </Link>
+                    <button onClick={logout} className="text-lg font-semibold text-left text-destructive hover:underline">
+                      Log Out
+                    </button>
+                  </>
+                ) : (
+                  <Link href="/login">
+                    <Button className="w-full">Sign In</Button>
+                  </Link>
+                )}
+                
+                <div className="relative mt-4">
                   <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
                   <Input 
                     type="search" 
