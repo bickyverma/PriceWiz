@@ -19,7 +19,7 @@ export default function Cart() {
       <Navbar />
       
       <div className="container mx-auto px-4 py-8">
-        <h1 className="text-3xl font-semibold mb-8">Shopping Cart</h1>
+        <h1 className="text-3xl font-display font-bold mb-8">Shopping Cart</h1>
         
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Cart Items */}
@@ -131,7 +131,7 @@ export default function Cart() {
                   </div>
                 </CardContent>
                 <CardFooter className="bg-muted/30 p-4 text-xs text-muted-foreground text-center">
-                  Secure checkout provided by Savvy.
+                  Secure checkout provided by PriceWiz.
                 </CardFooter>
               </Card>
             </div>

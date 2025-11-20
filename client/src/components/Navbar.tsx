@@ -27,9 +27,9 @@ export default function Navbar() {
         <Link href="/">
           <a className="flex items-center gap-2 group" data-testid="link-home">
             <div className="h-8 w-8 bg-primary rounded-lg flex items-center justify-center text-primary-foreground font-bold text-xl group-hover:rotate-12 transition-transform">
-              S
+              P
             </div>
-            <span className="font-sans font-bold text-xl hidden sm:inline-block tracking-tight">Savvy</span>
+            <span className="font-display font-bold text-xl hidden sm:inline-block tracking-tight">PriceWiz</span>
           </a>
         </Link>
 

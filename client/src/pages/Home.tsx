@@ -19,9 +19,9 @@ export default function Home() {
               <span className="flex h-2 w-2 rounded-full bg-green-500 mr-2"></span>
               Live Price Tracking
             </div>
-            <h1 className="text-4xl sm:text-6xl font-semibold tracking-tight text-foreground mb-6">
+            <h1 className="text-4xl sm:text-6xl font-display font-bold tracking-tight text-foreground mb-6">
               Don't overpay. <br />
-              <span className="text-primary">Savvy finds the best price.</span>
+              <span className="text-primary">PriceWiz finds the best price.</span>
             </h1>
             <p className="text-lg text-muted-foreground mb-8 max-w-lg">
               Compare prices from Amazon, BestBuy, Walmart, and 50+ other retailers instantly. Stop checking multiple tabs.
@@ -85,7 +85,7 @@ export default function Home() {
       <section className="py-20">
         <div className="container mx-auto px-4">
           <div className="flex items-center justify-between mb-10">
-            <h2 className="text-3xl font-semibold">Trending Deals</h2>
+            <h2 className="text-3xl font-display font-bold">Trending Deals</h2>
             <Link href="/deals">
               <a className="text-primary font-medium hover:underline">View all</a>
             </Link>
@@ -102,7 +102,7 @@ export default function Home() {
       {/* Footer */}
       <footer className="bg-muted/30 py-12 border-t">
         <div className="container mx-auto px-4 text-center text-muted-foreground">
-          <p>© 2024 Savvy Inc. All rights reserved.</p>
+          <p>© 2024 PriceWiz Inc. All rights reserved.</p>
         </div>
       </footer>
     </div>
