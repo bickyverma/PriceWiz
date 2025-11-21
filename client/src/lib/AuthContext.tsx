@@ -34,7 +34,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     // Mock login logic
     if (email && password) {
       const mockUser = {
-        name: "Alex Johnson",
+        name: "Bicky Verma",
         email: email,
         avatar: "https://github.com/shadcn.png"
       };
